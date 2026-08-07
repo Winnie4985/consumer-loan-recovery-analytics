@@ -1,57 +1,260 @@
-# Consumer Loan Recovery and Loss Performance Analytics
+# Consumer Loan Analytics Dashboard
 
-An end-to-end consumer lending analytics project built with Python, SQL Server, and Power BI.
+A consumer loan portfolio analytics project developed with **Python, SQL Server, and Power BI**.
+The project analyzes loan performance, credit risk, recovery effectiveness, and risk-based resource allocation using Lending Club loan data.
 
-The project analyzes loan portfolio performance after origination, with a focus on principal recovery, interest income, charged-off exposure, collection recovery, and management resource allocation.
+---
+
+## Interactive Power BI Dashboards
+
+Click any dashboard preview below to open the interactive Power BI report in your browser.
+
+### 00｜Consumer Loan Analytics Hub
+
+[![Consumer Loan Analytics Hub](images/00_consumer_loan_analytics_hub.png)](https://reurl.cc/aEakn9)
+
+[Open Interactive Dashboard](https://reurl.cc/aEakn9)
+
+The main navigation page provides direct access to the credit risk monitoring and loan portfolio performance dashboards.
+
+---
+
+### 01｜Credit Risk Monitoring Dashboard
+
+[![Credit Risk Monitoring Dashboard](images/01_credit_risk_monitoring_dashboard.png)](https://reurl.cc/5X8G5v)
+
+[Open Interactive Dashboard](https://reurl.cc/5X8G5v)
+
+This dashboard monitors default risk across credit grades, loan terms, debt-to-income ratios, revolving credit utilization, loan purposes, and origination years.
+
+---
+
+### 02｜Loan Portfolio Performance Dashboard
+
+[![Loan Portfolio Performance Dashboard](images/02_loan_portfolio_performance_dashboard.png)](https://reurl.cc/KEXpbq)
+
+[Open Interactive Dashboard](https://reurl.cc/KEXpbq)
+
+This dashboard evaluates portfolio size, loan performance, recovery efficiency, estimated unrecovered principal, and risk-based resource allocation.
+
+> The dashboards are published as Power BI web reports. No file download is required.
+
+---
 
 ## Project Overview
 
-The project uses public Lending Club consumer loan data and follows this workflow:
+The objective of this project is to transform raw consumer loan records into a structured portfolio management and credit risk monitoring solution.
+
+The analysis focuses on four business questions:
+
+1. How is the loan portfolio performing over time?
+2. Which borrower and loan characteristics are associated with higher default risk?
+3. Which loan purposes require greater risk management attention?
+4. How can credit policy thresholds affect approval volume and portfolio risk?
+
+---
+
+## Business Objectives
+
+* Monitor portfolio size, loan quality, and credit risk trends.
+* Identify high-risk borrower and loan segments.
+* Compare risk across credit grades, loan terms, DTI levels, and loan purposes.
+* Evaluate post-default recovery performance.
+* Estimate unrecovered principal exposure.
+* Prioritize risk management resources using portfolio exposure and loss indicators.
+* Simulate potential credit policy adjustments through What-If parameters.
+
+---
+
+## Key Business Insights
+
+### 1. Credit grade remains a major risk differentiator
+
+Lower credit grades generally show higher default rates. However, the analysis also evaluates portfolio exposure because a high-risk segment may have limited financial impact when its loan volume is small.
+
+### 2. Portfolio growth increases absolute risk exposure
+
+Even when default rates or unrecovered principal rates improve, an expanding loan portfolio can still increase the total dollar amount exposed to credit losses.
+
+### 3. Risk management should consider both probability and materiality
+
+Loan purposes are evaluated using default risk, recovery performance, and portfolio exposure. This prevents management resources from being allocated only according to default rate.
+
+---
+
+## Dashboard Structure
+
+### Credit Risk Monitoring
+
+The credit risk dashboard includes:
+
+* Default rate by credit grade
+* Default rate by loan purpose
+* Risk comparison by 36-month and 60-month terms
+* Debt-to-income ratio analysis
+* Revolving credit utilization analysis
+* Interest rate segment analysis
+* Annual and vintage-based risk trends
+* Credit grade and DTI policy simulations
+
+### Loan Portfolio Performance
+
+The portfolio performance dashboard includes:
+
+* Total loan count
+* Total funded amount
+* Average loan amount
+* Outstanding principal
+* Weighted average interest rate
+* Finalized loan default rate
+* Annual origination trends
+* Interest income and estimated loss indicators
+* Recovery effectiveness
+* Loan purpose exposure
+* Risk management priority matrix
+* Top-N risk monitoring list
+
+---
+
+## Data Processing Workflow
 
 ```text
-Lending Club raw data
-→ Python data preparation
-→ SQL Server data storage and reporting tables
-→ Power BI dashboard and What-if analysis
+Lending Club Raw Data
+        ↓
+Python Data Cleaning
+        ↓
+Cleaned CSV Files
+        ↓
+SQL Server Staging Table
+        ↓
+Fact and Dimension Tables
+        ↓
+Power BI Data Model
+        ↓
+DAX Measures and Dashboards
 ```
 
-The analysis addresses four questions:
+### Python
 
-1. How much principal and interest was recovered?
-2. Which loan segments had higher charged-off exposure?
-3. How effective was post-charge-off recovery?
-4. Which loan purposes should receive management resources first?
+Python is used to:
 
-The final analysis population contains **729,475 fully observed and finalized loans**.
+* Import and combine raw loan files
+* Standardize column names and data types
+* Clean missing and invalid values
+* Filter loans with sufficient observation periods
+* Exclude loans outside the selected credit policy scope
+* Generate analysis-ready CSV files
 
-## Business Context
+### SQL Server
 
-A loan portfolio cannot be evaluated using the charged-off rate alone.
+SQL Server is used to:
 
-A segment may generate more interest income while also carrying a higher level of unrecovered principal. The dashboard therefore combines portfolio size, recovery, income, loss exposure, and collection performance in one reporting model.
+* Load cleaned data into staging tables
+* Create fact and dimension tables
+* Prepare summary tables for Power BI
+* Validate portfolio totals and risk indicators
+* Support reusable analytical queries
 
-The reporting flow is:
+### Power BI
+
+Power BI is used to:
+
+* Build the semantic data model
+* Create DAX measures
+* Develop interactive filters and drill-down analysis
+* Visualize portfolio performance and risk trends
+* Create What-If policy simulations
+* Publish interactive web dashboards
+
+---
+
+## Data Scope
+
+| Item                 | Description                                                      |
+| -------------------- | ---------------------------------------------------------------- |
+| Data Source          | Lending Club public consumer loan data                           |
+| Original Records     | Approximately 2.26 million loans                                 |
+| Main Analysis Sample | Approximately 729,000 finalized loans                            |
+| Loan Grades          | A to G                                                           |
+| Loan Terms           | 36 months and 60 months                                          |
+| Main Outcomes        | Fully Paid and Charged Off                                       |
+| Main Dimensions      | Year, grade, term, purpose, state, DTI and revolving utilization |
+
+To reduce observation-period bias, the main risk analysis focuses on loans with sufficient time to reach a finalized repayment outcome.
+
+---
+
+## Core Metrics
+
+### Finalized Loan Default Rate
 
 ```text
-Portfolio performance
-→ Charge-off and recovery
-→ Management priority and resource allocation
+Charged-Off Loan Count
+────────────────────────
+Finalized Loan Count
 ```
 
-## Tools
+Measures the proportion of finalized loans that were charged off.
 
-- Python
-- pandas
-- NumPy
-- SQL Server
-- pyodbc
-- Power BI
-- DAX
+### Net Recovery Rate
+
+```text
+Recoveries − Collection Recovery Fees
+────────────────────────────────────────
+Charged-Off Loan Amount
+```
+
+Measures the net amount recovered after collection-related fees.
+
+### Estimated Unrecovered Principal
+
+```text
+Charged-Off Loan Amount × (1 − Net Recovery Rate)
+```
+
+Used as a proxy for the principal amount that remains unrecovered after charge-off.
+
+### Loan Purpose Exposure Share
+
+```text
+Funded Amount for Selected Loan Purpose
+────────────────────────────────────────
+Total Funded Amount
+```
+
+Measures the financial materiality of each loan purpose within the portfolio.
+
+---
+
+## Risk Management Framework
+
+Loan purposes are classified using a combination of:
+
+* Default exposure
+* Recovery effectiveness
+* Portfolio exposure share
+* Estimated unrecovered principal
+
+The resulting management categories include:
+
+| Category                      | Management Interpretation                             |
+| ----------------------------- | ----------------------------------------------------- |
+| Priority Improvement          | High risk with weak recovery performance              |
+| Strengthen Front-End Controls | Elevated default risk requiring stricter underwriting |
+| Selective Management          | Risk exists but financial exposure is limited         |
+| Relatively Stable             | Lower risk or stronger recovery performance           |
+
+A dynamic priority score is also used to rank loan purposes by exposure, default risk, and recovery difficulty.
+
+---
 
 ## Repository Structure
 
 ```text
-consumer-loan-recovery-analytics/
+consumer-loan-analytics/
+│
+├── README.md
+├── requirements.txt
 │
 ├── src/
 │   ├── prepare_analysis_data.py
@@ -61,438 +264,59 @@ consumer-loan-recovery-analytics/
 │   ├── build_powerbi_summary_tables.sql
 │   └── showcase_queries.sql
 │
+├── images/
+│   ├── 00_consumer_loan_analytics_hub.png
+│   ├── 01_credit_risk_monitoring_dashboard.png
+│   └── 02_loan_portfolio_performance_dashboard.png
+│
 ├── powerbi/
-│   └── Power BI report file
+│   └── README.md
 │
-├── .gitignore
-└── README.md
+└── docs/
+    └── project_handover_summary.md
 ```
 
-## Data Source
-
-The project uses the public Lending Club consumer loan dataset.
-
-The original dataset contains **2,260,668 loan records**.
-
-The raw dataset is not included in this repository because of its file size. To run the project locally, place the downloaded ZIP file at:
-
-```text
-data/raw/archive.zip
-```
-
-The preparation script searches the ZIP archive for `loan.csv`.
-
-## Analysis Population
-
-The main analysis population applies the following conditions:
-
-```text
-Complete observation flag = 1
-AND Finalized flag = 1
-AND Policy exception flag = 0
-```
-
-Finalized loan statuses include:
-
-- Fully Paid
-- Charged Off
-
-The analysis excludes:
-
-- Loans without a complete observation period
-- Loans that had not reached a finalized status
-- Loans marked as outside the credit policy
-
-### Population Summary
-
-| Stage | Loan Count |
-|---|---:|
-| Original dataset | 2,260,668 |
-| Complete observation | 736,202 |
-| Complete observation and finalized | 732,224 |
-| Policy exception loans excluded | 2,749 |
-| Final analysis population | 729,475 |
-| Fully Paid | 620,195 |
-| Charged Off | 109,280 |
-
-## Python Data Preparation
-
-The preparation script reads the source CSV in chunks of 100,000 rows to reduce memory usage.
-
-Main processing steps:
-
-- Select the required source fields
-- Parse issue and payment dates
-- Convert loan terms into numeric months
-- Calculate expected maturity dates
-- Standardize loan status
-- Identify policy exception loans
-- Create complete observation and finalized flags
-- Convert financial fields to numeric values
-- Correct small floating-point errors in late fees
-- Calculate recovery and loss proxy fields
-- Produce audit and validation outputs
-
-The processed dataset is saved to:
-
-```text
-data/processed/loan_analysis_population.csv
-```
-
-Audit outputs are saved to:
-
-```text
-data/audit/
-```
-
-### Main Derived Measures
-
-#### Uncollected Principal Proxy
-
-```text
-Uncollected Principal Proxy
-= MAX(Funded Amount - Total Principal Received, 0)
-```
-
-#### Net Recovery
-
-```text
-Net Recovery
-= Recoveries - Collection Recovery Fee
-```
-
-#### Estimated Unrecovered Principal
-
-```text
-Estimated Unrecovered Principal
-= MAX(Uncollected Principal Proxy - Net Recovery, 0)
-```
-
-#### Net Cash Recovery
-
-```text
-Net Cash Recovery
-= Principal Received
-+ Interest Received
-+ Late Fees Received
-+ Recoveries
-- Collection Recovery Fee
-```
-
-These measures are analytical proxies derived from the available public fields. They are not official accounting or regulatory loss measures.
-
-## SQL Server Workflow
-
-The processed CSV is loaded into SQL Server with `pyodbc`.
-
-The loading script uses Windows Authentication:
-
-```text
-Trusted_Connection=yes
-```
-
-No SQL Server password is stored in the Python code.
-
-Default local settings:
-
-```text
-Server: localhost
-Database: LoanRecovery
-Schema: dbo
-Staging table: stg_貸款績效
-```
-
-The loading process:
-
-1. Confirms that the processed CSV exists
-2. Validates the expected column structure
-3. Detects ODBC Driver 18 or 17 for SQL Server
-4. Recreates the staging table
-5. Loads the data in batches of 10,000 rows
-6. Creates database indexes
-7. Verifies row counts and funded amount totals
-
-## SQL Files
-
-### `build_powerbi_summary_tables.sql`
-
-Contains the SQL used to prepare the reporting tables required by the Power BI model.
-
-### `showcase_queries.sql`
-
-Contains SQL queries used to validate the dataset and review selected analysis results.
-
-## Power BI Dashboard
-
-The report contains three main analytical pages.
-
-### 1. Loan Portfolio Performance
-
-This page reviews portfolio scale, principal recovery, interest income, and unrecovered principal exposure.
-
-Main indicators include:
-
-- Loan count
-- Funded amount
-- Principal recovery rate
-- Interest income rate
-- Estimated unrecovered principal
-- Charged-off loan ratio
-
-Main analysis dimensions include:
-
-- Issue year
-- Loan grade
-- Loan term
-- Loan purpose
-
-### 2. Charge-Off and Recovery Performance
-
-This page focuses on charged-off exposure and collection performance.
-
-Main analysis areas include:
-
-- Charged-off loan count
-- Charged-off funded amount
-- Collection recoveries
-- Collection recovery fees
-- Net recovery rate
-- Estimated unrecovered principal
-- Recovery performance by loan grade
-- Recovery performance by loan purpose
-
-Exposure size and recovery efficiency are presented separately. A segment with a high recovery amount does not necessarily have a high recovery rate.
-
-### 3. Risk Priority and Resource Allocation
-
-This page converts the analysis into a management prioritization tool.
-
-The priority score uses three factors:
-
-1. Exposure size
-2. Charged-off risk
-3. Recovery difficulty
-
-Power BI What-if parameters allow users to adjust the weight of each factor. The report then recalculates:
-
-- Priority score
-- Resource ranking
-- Suggested resource share
-- Suggested resource points
-- Management action category
-
-This page is a multi-criteria decision tool. It is not a machine learning model, default prediction model, or credit scoring model.
-
-## Key Metrics
-
-| Metric | Result |
-|---|---:|
-| Loan count | 729,475 |
-| Funded amount | USD 9.62 billion |
-| Principal recovered | USD 8.73 billion |
-| Principal recovery rate | 90.76% |
-| Interest income | USD 1.68 billion |
-| Interest income rate | 17.43% |
-| Collection recoveries | USD 112.14 million |
-| Collection recovery fees | USD 17.22 million |
-| Net recovery | USD 94.92 million |
-| Estimated unrecovered principal | USD 794.12 million |
-| Estimated unrecovered principal rate | 8.26% |
-| Charged-off loan count | 109,280 |
-| Charged-off loan ratio | 14.98% |
-
-## Loan Term Comparison
-
-### Full Analysis Population
-
-| Loan Term | Loan Count | Charged-Off Count | Charged-Off Rate |
-|---|---:|---:|---:|
-| 36 months | 666,444 | 93,301 | 14.00% |
-| 60 months | 63,031 | 15,979 | 25.35% |
-
-### Comparable Issue Period: 2010–2013
-
-| Loan Term | Charged-Off Rate | Principal Recovery Rate | Interest Income Rate | Estimated Unrecovered Principal Rate |
-|---|---:|---:|---:|---:|
-| 36 months | 12.39% | 93.06% | 16.80% | 6.22% |
-| 60 months | 25.16% | 82.27% | 34.31% | 15.81% |
-
-The 60-month loans generated a higher cumulative interest income rate, but also had a lower principal recovery rate and a higher estimated unrecovered principal rate.
-
-This shows a clear trade-off between income and credit performance.
-
-## Running the Project Locally
-
-### 1. Prepare the Folder Structure
-
-```text
-consumer-loan-recovery-analytics/
-│
-├── data/
-│   ├── raw/
-│   │   └── archive.zip
-│   ├── processed/
-│   └── audit/
-│
-├── src/
-├── sql/
-└── powerbi/
-```
-
-The `data` folder is excluded from GitHub through `.gitignore`.
-
-### 2. Install Python Packages
-
-```bash
-pip install pandas numpy pyodbc
-```
-
-A Microsoft SQL Server ODBC driver is also required:
-
-- ODBC Driver 18 for SQL Server, or
-- ODBC Driver 17 for SQL Server
-
-### 3. Prepare the Analysis Dataset
-
-Run the following command from the repository root:
-
-```bash
-python src/prepare_analysis_data.py
-```
-
-Expected output:
-
-```text
-data/processed/loan_analysis_population.csv
-```
-
-Validation files are written to:
-
-```text
-data/audit/
-```
-
-### 4. Create the SQL Server Database
-
-Create a local database in SQL Server:
-
-```sql
-CREATE DATABASE LoanRecovery;
-```
-
-### 5. Load the Processed CSV
-
-Run:
-
-```bash
-python src/load_csv_to_sql.py
-```
-
-The script creates and loads:
-
-```text
-dbo.stg_貸款績效
-```
-
-The expected row count is:
-
-```text
-729,475
-```
-
-### 6. Prepare the Reporting Tables
-
-Run the following file in SQL Server Management Studio:
-
-```text
-sql/build_powerbi_summary_tables.sql
-```
-
-### 7. Run Validation Queries
-
-Use:
-
-```text
-sql/showcase_queries.sql
-```
-
-to review the prepared data and selected analysis outputs.
-
-### 8. Open the Power BI Report
-
-Open the `.pbix` file in the `powerbi` folder.
-
-Update the SQL Server data source if your local server or database name differs from the default settings.
-
-## Project Limitations
-
-### Charged Off
-
-`Charged Off` means the loan was written off as a loss. It does not necessarily represent the exact date when the borrower first defaulted.
-
-Recoveries may still occur after charge-off.
-
-### Interest Income Rate
-
-The interest income rate is calculated as:
-
-```text
-Cumulative Interest Received ÷ Funded Amount
-```
-
-It is not:
-
-- Annualized return
-- Return on investment
-- Net profit margin
-- Risk-adjusted return
-
-### Estimated Unrecovered Principal
-
-Estimated unrecovered principal is a proxy calculated from public Lending Club fields.
-
-It is not:
-
-- Official accounting loss
-- Expected Credit Loss
-- Regulatory capital loss
-- Formal Loss Given Default
-
-  ## Power BI Dashboards
-
-The interactive Power BI dashboards can be accessed through the links below.
-
-| Dashboard                               | Link                                      |
-| --------------------------------------- | ----------------------------------------- |
-| 00｜Consumer Loan Analytics Hub          | [View Dashboard](https://reurl.cc/aEakn9) |
-| 01｜Credit Risk Monitoring Dashboard     | [View Dashboard](https://reurl.cc/5X8G5v) |
-| 02｜Loan Portfolio Performance Dashboard | [View Dashboard](https://reurl.cc/KEXpbq) |
-
-> The dashboards open in a web browser. No file download is required.
-
-
-### Causality
-
-The dashboard presents differences, relationships, trends, and improvement signals.
-
-It does not establish that a specific loan grade, loan purpose, or lending policy directly caused a change in loss or recovery performance.
-
-## Repository Security
-
-This repository does not include:
-
-- API keys
-- Passwords
-- Access tokens
-- Private keys
-- `.env` files
-- SQL Server credentials
-- Raw Lending Club data
-- Full processed datasets
-- Local Windows user paths
-
-The Python scripts use project-relative paths so they are not tied to one computer.
+---
+
+## Technology Stack
+
+| Category        | Tools                                  |
+| --------------- | -------------------------------------- |
+| Data Processing | Python, pandas                         |
+| Database        | Microsoft SQL Server                   |
+| Data Modeling   | Star schema, fact and dimension tables |
+| Visualization   | Microsoft Power BI                     |
+| BI Development  | Power Query, DAX                       |
+| Version Control | Git, GitHub                            |
+
+---
+
+## Skills Demonstrated
+
+* Data cleaning and preprocessing
+* SQL staging and dimensional modeling
+* Fact and dimension table design
+* DAX measure development
+* Credit risk analysis
+* Loan portfolio performance analysis
+* Business-oriented dashboard design
+* What-If scenario simulation
+* Risk prioritization and management recommendations
+* End-to-end analytical workflow development
+
+---
+
+## Notes
+
+* The interactive dashboards are provided through Power BI web links.
+* The original dataset and full PBIX files are not stored directly in this repository because of file size considerations.
+* The analysis is intended as a portfolio project and does not represent lending or investment advice.
+
+---
 
 ## Author
 
-Winnie Li
+**Winnie Li**
+
+Data Analytics Portfolio Project
+Python · SQL Server · Power BI
