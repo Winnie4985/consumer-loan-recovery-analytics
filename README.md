@@ -458,6 +458,19 @@ It is not:
 - Regulatory capital loss
 - Formal Loss Given Default
 
+  ## Power BI Dashboards
+
+The interactive Power BI dashboards can be accessed through the links below.
+
+| Dashboard                               | Link                                      |
+| --------------------------------------- | ----------------------------------------- |
+| 00｜Consumer Loan Analytics Hub          | [View Dashboard](https://reurl.cc/aEakn9) |
+| 01｜Credit Risk Monitoring Dashboard     | [View Dashboard](https://reurl.cc/5X8G5v) |
+| 02｜Loan Portfolio Performance Dashboard | [View Dashboard](https://reurl.cc/KEXpbq) |
+
+> The dashboards open in a web browser. No file download is required.
+
+
 ### Causality
 
 The dashboard presents differences, relationships, trends, and improvement signals.
