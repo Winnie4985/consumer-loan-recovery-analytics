@@ -1,0 +1,53 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+secrets.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# Raw and processed data
+data/raw/
+data/processed/
+*.zip
+*.7z
+*.parquet
+*.feather
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.bacpac
+
+# Logs and temporary files
+*.log
+logs/
+*.tmp
+~$*
+
+# Power BI temporary files
+*.pbix.tmp
+*.pbit.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
